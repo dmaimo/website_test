@@ -316,7 +316,7 @@ const SITE_CONTENT = {
       { name: "Chiu Yu Ko — TikZ examples", desc: "A rich page of TikZ examples for economists, plus getting-started material.", url: "https://kochiuyu.github.io/" }
     ],
     examples: [
-      { name: "UniME Beamer template", desc: "My Beamer theme and a ready-to-use lecture template, packaged as a .zip. Just unzip the folder and compile unime_template.tex (e.g., with pdfLaTeX).", url: "https://www.dropbox.com/scl/fi/m1vdid63x1qwo718iggix/unime_template.zip?rlkey=f89vqi4vjtktu088za6cqjab1&dl=0" },
+      { name: "UniME Beamer template", desc: "My Beamer theme and a ready-to-use lecture template, packaged as a .zip. Just unzip the folder and compile unime_template.tex (e.g., with pdfLaTeX). A PowerPoint version of this template is available <a href=\"assets/UniME_template_pptx.zip\" download>here</a>.", url: "https://www.dropbox.com/scl/fi/m1vdid63x1qwo718iggix/unime_template.zip?rlkey=f89vqi4vjtktu088za6cqjab1&dl=0" },
       { name: "Matching pennies", desc: "Best-response functions for the matching pennies game, drawn with TikZ: standalone, ready to compile and drop straight into a paper or slide.", url: "assets/mat_pen.tex" },
       { name: "Extensive-form game", desc: "A game tree for a simple sequential game with three strategies and terminal payoffs, drawn with TikZ.", url: "assets/tree.tex" },
       { name: "Publish or perish", desc: "A light-hearted TikZ diagram of the academic idea → research → write → publish cycle (and the perpetual risk of perishing at each step).", url: "assets/pub_per.tex" }
