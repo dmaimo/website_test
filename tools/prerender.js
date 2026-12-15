@@ -57,7 +57,7 @@ function stampVersions() {
     const src = fs.readFileSync(f, "utf8");
     let html = src;
     for (const [a, v] of Object.entries(ver)) {
-      const re = new RegExp(`((?:href|src)="(?:\\.\\./)?${a.replace(/[.\/]/g, m => "\\" + m)})(?:\\?v=[^"]*)?"`, "g");
+      const re = new RegExp(`((?:href|src)="(?:\\.\\./|/)?${a.replace(/[.\/]/g, m => "\\" + m)})(?:\\?v=[^"]*)?"`, "g");
       html = html.replace(re, `$1?v=${v}"`);
     }
     if (html !== src) { fs.writeFileSync(f, html); n++; }
