@@ -272,7 +272,13 @@ h3[id] { scroll-margin-top: calc(var(--header-h, 64px) + 24px); }
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: rgba(251,251,249,0.55);
+  color: rgba(251,251,249,0.92);
+  background: rgba(14,23,40,0.55);
+  border: 1px solid rgba(251,251,249,0.25);
+  border-radius: 999px;
+  padding: 0.24rem 0.75rem;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
 /* ---------- sections ---------- */
