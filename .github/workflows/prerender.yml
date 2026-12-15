@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - "data/content.js"
-      - "js/site.js"
+      - "js/*.js"
       - "*.html"
       - "tools/prerender.js"
       - "css/*.css"

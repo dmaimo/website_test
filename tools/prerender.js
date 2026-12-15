@@ -43,7 +43,7 @@ function replaceInner(html, id, inner) {
 // the new file as soon as it changes (e.g. after an edit from admin.html).
 const crypto = require("crypto");
 function stampVersions() {
-  const assets = ["css/style.css", "css/fonts.css", "js/site.js", "data/content.js"];
+  const assets = ["css/style.css", "css/fonts.css", "css/motion.css", "js/site.js", "js/motion.js", "data/content.js"];
   const ver = {};
   for (const a of assets) {
     const f = path.join(ROOT, a);
@@ -82,6 +82,13 @@ function stampVersions() {
       // without JavaScript the "show all" toggle cannot work: show every routine
       document.querySelectorAll("#stata-routines .toggle-more").forEach(n => n.remove());
       document.querySelectorAll("#stata-routines .collapsed").forEach(n => n.classList.remove("collapsed"));
+      // never bake motion state (js/motion.js) into the static HTML
+      document.querySelectorAll(".reveal").forEach(n => {
+        n.classList.remove("reveal", "in");
+        n.style.removeProperty("--i");
+        if (!n.getAttribute("style")) n.removeAttribute("style");
+        if (!n.getAttribute("class")) n.removeAttribute("class");
+      });
       const out = {};
       ids.forEach(id => { const n = document.getElementById(id); if (n) out[id] = n.innerHTML; });
       return out;

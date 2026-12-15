@@ -1,0 +1,83 @@
+/* ---------- motion (preview) ----------
+   Everything here runs only when js/motion.js has added .motion to <html>,
+   and never when the visitor asked for reduced motion. */
+
+/* 1. hero entrance: name, role and fields arrive one after another */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+.motion .hero h1,
+.motion .hero .role,
+.motion .hero .fields span {
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.motion .hero h1 { animation-delay: 0.15s; }
+.motion .hero .role { animation-delay: 0.45s; }
+.motion .hero .fields span { animation-delay: calc(0.75s + var(--i, 0) * 0.12s); }
+
+/* inner pages: eyebrow and title arrive the same way */
+.motion .page-title .eyebrow,
+.motion .page-title h1,
+.motion .page-title > p:not(.eyebrow) {
+  opacity: 0;
+  animation: rise 0.8s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.motion .page-title .eyebrow { animation-delay: 0.05s; }
+.motion .page-title h1 { animation-delay: 0.2s; }
+.motion .page-title > p:not(.eyebrow) { animation-delay: 0.35s; }
+
+/* coordinates typed like an instrument readout */
+.motion .hero .coords::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.15em;
+  background: rgba(251,251,249,0.55);
+  animation: blink 1s steps(1) infinite;
+}
+.motion .hero .coords.done::after { animation: blink 1s steps(1) 3 forwards; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 3. sections and cards fade in as they scroll into view */
+.motion .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--i, 0) * 0.07s);
+}
+.motion .reveal.in { opacity: 1; transform: none; }
+
+/* 4. cards lift slightly under the pointer */
+.res-card, .side-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.res-card:hover, .side-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -14px rgba(22,35,58,0.45);
+  border-color: color-mix(in srgb, var(--sea) 45%, var(--line));
+}
+/* list rows (publications, courses, lectures) get a soft highlight */
+.pub, .course, .material-list li {
+  transition: background-color 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 4px;
+}
+.pub:hover, .course:hover {
+  background: rgba(23,81,126,0.05);
+  padding-left: 0.6rem; padding-right: 0.6rem;
+}
+.material-list li:hover {
+  background: rgba(23,81,126,0.05);
+  box-shadow: -0.5rem 0 0 rgba(23,81,126,0.05), 0.5rem 0 0 rgba(23,81,126,0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion .hero h1, .motion .hero .role, .motion .hero .fields span,
+  .motion .page-title .eyebrow, .motion .page-title h1, .motion .page-title > p,
+  .motion .reveal { opacity: 1 !important; transform: none !important; }
+  .res-card:hover, .side-card:hover { transform: none; }
+  .pub:hover, .course:hover { padding-left: 0; padding-right: 0; }
+}
