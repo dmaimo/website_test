@@ -152,7 +152,7 @@ function renderAll() {
       const y = String(n.date).slice(0, 4);
       if (y !== year) {
         year = y;
-        newsAll.appendChild(el("h3", "news-year", esc(y)));
+        newsAll.appendChild(el("h2", "news-year", esc(y)));
         ul = el("ul", "news-year-list");
         newsAll.appendChild(ul);
       }
@@ -171,7 +171,7 @@ function renderAll() {
   renderCourses("courses-past", C.courses.past);
 
   // Resources page — Data
-  renderResCards("res-list", C.dataResources);
+  renderResCards("res-list", C.dataResources, "h3");
 
   // Resources page — Stata
   if (C.stataResources) {
@@ -194,13 +194,13 @@ function setIntro(id, text) {
   if (t && text) t.textContent = text;
 }
 
-function renderResCards(targetId, items) {
+function renderResCards(targetId, items, level) {
   const target = document.getElementById(targetId);
   if (!target || !items) return;
   const grid = el("div", "res-grid");
   items.forEach(r => {
     const card = el("div", "res-card");
-    card.appendChild(el("h4", null,
+    card.appendChild(el(level || "h4", null,
       r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + "</a>" : esc(r.name)));
     card.appendChild(el("p", null, r.desc || ""));
     grid.appendChild(card);
