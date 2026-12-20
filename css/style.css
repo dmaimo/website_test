@@ -586,6 +586,16 @@ address a.orcid { font-size: 0.9rem; color: var(--sea); }
 }
 
 .info-note { max-width: var(--w-text); margin-bottom: 0.9rem; }
+
+/* pages whose cards and lists run full width: text runs full width too */
+.wide-text .block .lede, .wide-text dl.routine-list dd { max-width: none; }
+
+/* Teaching: office hours and exams as two cards */
+.info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 0 0 1.4rem; }
+.info-card { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 1.1rem 1.2rem; }
+.info-card .lbl { display: block; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); margin-bottom: 0.5rem; }
+.info-card p { font-size: 0.94rem; color: var(--ink-soft); margin: 0; }
+@media (max-width: 700px) { .info-grid { grid-template-columns: 1fr; } }
 .info-note strong { font-weight: 600; }
 
 .material-note {
