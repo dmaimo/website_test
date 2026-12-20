@@ -56,9 +56,18 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .res-card:hover, .side-card:hover {
-  transform: translate(8px, -8px);
-  box-shadow: -8px 8px 0 rgba(22,35,58,0.10), -14px 16px 26px -8px rgba(22,35,58,0.35);
+  transform: translate(6px, -6px);
+  box-shadow: -6px 6px 0 rgba(22,35,58,0.10), -12px 14px 24px -8px rgba(22,35,58,0.35);
   border-color: color-mix(in srgb, var(--sea) 45%, var(--line));
+}
+/* once revealed, cards answer the pointer at once
+   (the reveal rule would otherwise cancel the lift) */
+.motion .reveal.in.res-card, .motion .reveal.in.side-card {
+  transition: opacity 0.8s ease, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition-delay: 0s;
+}
+.motion .reveal.in.res-card:hover, .motion .reveal.in.side-card:hover {
+  transform: translate(6px, -6px);
 }
 /* list rows (publications, courses, lectures) get a soft highlight */
 .pub, .course, .material-list li {
@@ -78,6 +87,7 @@
   .motion .hero h1, .motion .hero .role, .motion .hero .fields span,
   .motion .page-title .eyebrow, .motion .page-title h1, .motion .page-title > p,
   .motion .reveal { opacity: 1 !important; transform: none !important; }
-  .res-card:hover, .side-card:hover { transform: none; }
+  .res-card:hover, .side-card:hover,
+  .motion .reveal.in.res-card:hover, .motion .reveal.in.side-card:hover { transform: none; }
   .pub:hover, .course:hover { padding-left: 0; padding-right: 0; }
 }
