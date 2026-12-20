@@ -37,8 +37,8 @@ const SITE_CONTENT = {
         id: "bargaining-un",
         title: "Bargaining in International Conflicts' Resolution: UN Involvement and Conflict Settlement",
         authors: "with D. Montolio",
-        outlet: "in F. Forte, R. Mudambi and P. Navarra (eds), Handbook of Alternative Theories of Public Economics, Edward Elgar, Cheltenham",
-        year: 2013,
+        outlet: "in F. Forte, R. Mudambi and P. Navarra (eds), Handbook of Alternative Theories of Public Economics, Edward Elgar, Cheltenham, pp. 443–471",
+        year: 2014,
         link: ""
       },
       {
@@ -137,7 +137,7 @@ const SITE_CONTENT = {
         title: "Political Competition and Economic Growth: A Test of Two Tales",
         authors: 'with <a class="author-link" href="https://www.kcl.ac.uk/people/leone-leonida" target="_blank" rel="noopener">L. Leonida</a>, A. Marini and P. Navarra',
         outlet: "Economics Letters, vol. 135, pp. 96–99",
-        year: 2016,
+        year: 2015,
         link: "https://doi.org/10.1016/j.econlet.2015.08.006"
       },
       {
