@@ -585,6 +585,9 @@ address a.orcid { font-size: 0.9rem; color: var(--sea); }
   padding: 0.12rem 0.55rem;
 }
 
+.info-note { max-width: var(--w-text); margin-bottom: 0.9rem; }
+.info-note strong { font-weight: 600; }
+
 .material-note {
   border: 1px dashed var(--line);
   border-radius: 6px;
