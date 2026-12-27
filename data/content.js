@@ -277,7 +277,7 @@ const SITE_CONTENT = {
   ],
 
   stataResources: {
-    intro: "Stata is my software of choice for empirical work: user-friendly for beginners, fully programmable for advanced users, and backed by thousands of freely downloadable community routines. Alternatives worth knowing are Matlab (very powerful), EViews (popular in finance, but static) and R (open source and flexible).",
+    intro: "Stata is my software of choice for empirical work: user-friendly for beginners, fully programmable for advanced users, and backed by thousands of freely downloadable community routines.",
     links: [
       { name: "Oscar Torres-Reyna (Princeton)", desc: "A set of notes covering material for beginners, useful for researchers as well.", url: "https://www.princeton.edu/~otorres/" },
       { name: "OARC Stats (UCLA)", desc: "Numerous explanations and tutorials that can promptly solve several issues.", url: "https://stats.oarc.ucla.edu/stata/" },
